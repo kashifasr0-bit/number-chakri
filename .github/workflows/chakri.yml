@@ -1,0 +1,30 @@
+
+name: Number Chakri
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  run-chakri:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install packages
+        run: |
+          pip install python-telegram-bot pillow
+
+      - name: Run Chakri
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: python chakri.py
+        
