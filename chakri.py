@@ -36,7 +36,6 @@ def get_font(size):
 def make_wheel():
     img = Image.new("RGBA", (SIZE, SIZE), "white")
     draw = ImageDraw.Draw(img)
-
     font = get_font(55)
 
     for i in range(10):
@@ -53,13 +52,11 @@ def make_wheel():
         )
 
         angle = math.radians(-90 + i * 36)
-
         x = CENTER + 175 * math.cos(angle)
         y = CENTER + 175 * math.sin(angle)
 
         number = str(i)
         box = draw.textbbox((0, 0), number, font=font)
-
         tw = box[2] - box[0]
         th = box[3] - box[1]
 
@@ -86,13 +83,12 @@ def make_gif(number):
     wheel = make_wheel()
     frames = []
 
-    total_frames = 60
-    total_rotation = 360 * 5 + 36 * number
+    total_frames = 70
+    total_rotation = 360 * 6 + 36 * number
 
     for frame_no in range(total_frames):
         t = frame_no / (total_frames - 1)
         eased = 1 - (1 - t) ** 3
-
         angle = total_rotation * eased
 
         rotated = wheel.rotate(
@@ -105,6 +101,7 @@ def make_gif(number):
 
         draw = ImageDraw.Draw(canvas)
 
+        # Fixed pointer
         draw.polygon(
             [(325, 8), (375, 8), (350, 65)],
             fill="#111111",
@@ -117,7 +114,7 @@ def make_gif(number):
 
     final_frame = frames[-1].copy()
 
-    for _ in range(15):
+    for _ in range(20):
         frames.append(final_frame.copy())
 
     output = BytesIO()
@@ -127,11 +124,14 @@ def make_gif(number):
         format="GIF",
         save_all=True,
         append_images=frames[1:],
-        duration=100,
+        duration=90,
+        loop=0,
         optimize=False
     )
 
     output.seek(0)
+    output.name = "number_chakri.gif"
+
     return output
 
 
@@ -142,23 +142,26 @@ async def main():
         raise RuntimeError("BOT_TOKEN MISSING")
 
     number = random.randint(0, 9)
-
     gif = make_gif(number)
 
     async with Bot(token=token) as bot:
+
+        # Send the moving wheel GIF
         await bot.send_animation(
             chat_id=CHANNEL,
             animation=gif,
             caption="🎡 NUMBER CHAKRI"
         )
 
+        # Send selected number
         await bot.send_message(
             chat_id=CHANNEL,
             text=f"🎯 आज का नंबर: {number}"
         )
 
+    print("NUMBER CHAKRI GIF SENT")
     print("Selected Number:", number)
-    print("NUMBER CHAKRI DONE")
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
