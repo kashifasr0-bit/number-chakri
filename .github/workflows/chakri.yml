@@ -6,10 +6,12 @@ on:
     - cron: "*/15 * * * *"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   run-chakri:
     runs-on: ubuntu-latest
-
     steps:
       - name: Get code
         uses: actions/checkout@v4
@@ -26,5 +28,3 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: python chakri.py
-        
-        
