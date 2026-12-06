@@ -151,7 +151,7 @@ async def main():
             chat_id=CHANNEL,
             animation=gif,
             caption="🎡 NUMBER CHAKRI"
-        )
+        )await asyncio.sleep(6.5)
 
         # Send selected number
         await bot.send_message(
