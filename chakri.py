@@ -1,4 +1,5 @@
 
+
 import os
 import math
 import random
@@ -18,7 +19,6 @@ COLORS = [
     "#00897b", "#7cb342", "#f9a825", "#ef6c00",
     "#6d4c41", "#546e7a"
 ]
-
 
 def get_font(size):
     paths = [
@@ -54,8 +54,8 @@ def make_wheel():
         angle = math.radians(-90 + i * 36)
         x = CENTER + 175 * math.cos(angle)
         y = CENTER + 175 * math.sin(angle)
-
         number = str(i)
+
         box = draw.textbbox((0, 0), number, font=font)
         tw = box[2] - box[0]
         th = box[3] - box[1]
@@ -98,7 +98,6 @@ def make_gif(number):
 
         canvas = Image.new("RGBA", (700, 700), "white")
         canvas.alpha_composite(rotated, (50, 50))
-
         draw = ImageDraw.Draw(canvas)
 
         # Fixed pointer
@@ -118,7 +117,6 @@ def make_gif(number):
         frames.append(final_frame.copy())
 
     output = BytesIO()
-
     frames[0].save(
         output,
         format="GIF",
@@ -145,14 +143,16 @@ async def main():
     gif = make_gif(number)
 
     async with Bot(token=token) as bot:
-
         # Send the moving wheel GIF
         await bot.send_animation(
             chat_id=CHANNEL,
             animation=gif,
             caption="🎡 NUMBER CHAKRI"
         )
-await asyncio.sleep(6.5)
+
+        # Wait until the wheel has stopped
+        await asyncio.sleep(6.5)
+
         # Send selected number
         await bot.send_message(
             chat_id=CHANNEL,
