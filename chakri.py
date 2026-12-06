@@ -83,8 +83,8 @@ def make_gif(number):
     wheel = make_wheel()
     frames = []
 
-    total_frames = 70
-    total_rotation = 360 * 6 + 36 * number
+    total_frames = 60
+    total_rotation = 360 * 5 + 36 * number
 
     for frame_no in range(total_frames):
         t = frame_no / (total_frames - 1)
@@ -113,7 +113,7 @@ def make_gif(number):
 
     final_frame = frames[-1].copy()
 
-    for _ in range(20):
+    for _ in range(15):
         frames.append(final_frame.copy())
 
     output = BytesIO()
@@ -122,8 +122,8 @@ def make_gif(number):
         format="GIF",
         save_all=True,
         append_images=frames[1:],
-        duration=90,
-        loop=0,
+        duration=100,
+     
         optimize=False
     )
 
